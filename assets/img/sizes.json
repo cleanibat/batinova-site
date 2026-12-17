@@ -26,5 +26,17 @@
  "verriere": [
   1200,
   1600
+ ],
+ "plan-travail": [
+  1600,
+  486
+ ],
+ "plan-hero": [
+  1600,
+  702
+ ],
+ "interieur-triptyque": [
+  2300,
+  1000
  ]
 }

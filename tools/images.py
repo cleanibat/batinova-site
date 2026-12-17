@@ -32,6 +32,33 @@ for name, f in PHOTOS.items():
         r = min(1, w / im.size[0])
         x = im.resize((round(im.size[0] * r), round(im.size[1] * r)), Image.LANCZOS)
         x.save(os.path.join(OUT, f'{name}-{w}.webp'), 'WEBP', quality=78, method=6)
+# Plan de travail en L (bas de la photo plan-bois-decor-montagne) : sujet de la page cuisine
+im = Image.open(os.path.join(SRC, PHOTOS['plan-bois-montagne'])).convert('RGB')
+im = im.crop((0, int(im.size[1] * .58), im.size[0], int(im.size[1] * .985)))
+sizes['plan-travail'] = list(im.size)
+for w in WIDTHS:
+    r = min(1, w / im.size[0])
+    im.resize((round(im.size[0] * r), round(im.size[1] * r)), Image.LANCZOS).save(os.path.join(OUT, f'plan-travail-{w}.webp'), 'WEBP', quality=78, method=6)
+# Version hero (plus haute, pleine résolution) : fresque en haut, plan de travail sur la moitié basse
+im = Image.open(os.path.join(SRC, PHOTOS['plan-bois-montagne'])).convert('RGB')
+im = im.crop((0, int(im.size[1] * .40), im.size[0], int(im.size[1] * .985)))
+sizes['plan-hero'] = list(im.size)
+for w in WIDTHS:
+    r = min(1, w / im.size[0])
+    im.resize((round(im.size[0] * r), round(im.size[1] * r)), Image.LANCZOS).save(os.path.join(OUT, f'plan-hero-{w}.webp'), 'WEBP', quality=80, method=6)
+# Triptyque menuiserie intérieure (verrière, porte, chevet) pour les grands formats paysage
+H = 1000; GAP = 10
+parts = []
+for f, fy in (('verriere-interieure-noire.webp', .18), ('porte-interieure-bois.webp', .5), ('chevet-bois-prise.webp', .62)):
+    p_ = Image.open(os.path.join(SRC, f)).convert('RGB')
+    r = 760 / p_.size[0]; p_ = p_.resize((760, round(p_.size[1] * r)), Image.LANCZOS)
+    top = int((p_.size[1] - H) * fy); parts.append(p_.crop((0, top, 760, top + H)))
+tri = Image.new('RGB', (760 * 3 + GAP * 2, H), (18, 17, 16))
+for k, p_ in enumerate(parts): tri.paste(p_, (k * (760 + GAP), 0))
+sizes['interieur-triptyque'] = list(tri.size)
+for w in WIDTHS:
+    r = min(1, w / tri.size[0])
+    tri.resize((round(tri.size[0] * r), round(tri.size[1] * r)), Image.LANCZOS).save(os.path.join(OUT, f'interieur-triptyque-{w}.webp'), 'WEBP', quality=80, method=6)
 json.dump(sizes, open(os.path.join(OUT, 'sizes.json'), 'w'), indent=1)
 
 # Logo : le « B » doré seul (colonnes 155-463 du logo horizontal transparent)

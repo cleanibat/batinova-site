@@ -69,6 +69,8 @@ def srcset(name):
 def img(name, alt='', sizes='(max-width: 760px) 100vw, 50vw', eager=False):
     w, h = SIZES[name]
     attrs = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    fx, fy = FOCUS.get(name, (50, 50))
+    if (fx, fy) != (50, 50): attrs += f' style="object-position:{fx}% {fy}%"'
     return f'<img src="{u(f"assets/img/{name}-960.webp")}" srcset="{srcset(name)}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" {attrs}>'
 
 # ------------------------------------------------------------------ tête
@@ -229,7 +231,7 @@ def atouts_tiles():
 def steps():
     return '<div class="steps">' + ''.join(f'<div class="step rv"><span class="step-n">0{k + 1}</span><h3>{E(t)}</h3><p>{E(p)}</p></div>' for k, (t, p) in enumerate(ETAPES)) + '</div>'
 
-LAYOUT = ['w2 h2', 'h2', '', '', 'w2', '', '']
+LAYOUT = ['w2 h2', 'h2', 'h2', 'w2 h2', 'h2', '', '']
 def gallery(names=None, layout=None):
     items = [r for r in REALISATIONS if names is None or r[0] in names]
     if names: items.sort(key=lambda r: names.index(r[0]))
@@ -386,19 +388,20 @@ def build_home():
                    'Rénovation clé en main, menuiserie intérieure et extérieure, bardage bois et cuisines en Maurienne, de La Toussuire à Saint-Jean-de-Maurienne. Devis gratuit.',
                    '', schema=schema, preload='habillage-decor-alpin') + header() + body + footer())
 
+# [grande case paysage, case haute portrait, petite, petite]
 GAL_BY = {
- 'renovation': ['piece-de-vie', 'verriere', 'habillage-decor-alpin', 'plan-bois-montagne'],
- 'interieur': ['verriere', 'porte-bois', 'chevet-bois', 'plan-bois-montagne'],
- 'exterieur': ['habillage-fenetre', 'habillage-decor-alpin', 'piece-de-vie', 'porte-bois'],
- 'bardage': ['habillage-decor-alpin', 'habillage-fenetre', 'plan-bois-montagne', 'porte-bois'],
- 'cuisine': ['plan-bois-montagne', 'piece-de-vie', 'chevet-bois', 'verriere'],
+ 'renovation': ['piece-de-vie', 'verriere', 'habillage-decor-alpin', 'habillage-fenetre'],
+ 'interieur': ['plan-hero', 'verriere', 'porte-bois', 'chevet-bois'],
+ 'exterieur': ['habillage-fenetre', 'porte-bois', 'habillage-decor-alpin', 'piece-de-vie'],
+ 'bardage': ['habillage-decor-alpin', 'porte-bois', 'habillage-fenetre', 'plan-hero'],
+ 'cuisine': ['plan-hero', 'verriere', 'piece-de-vie', 'porte-bois'],
 }
 GAL4 = ['w2 h2', 'h2', '', '']
 
 def build_service(s):
     k = s['k']
     faqs = s['faq'] + FAQ_GENERALE[:2]
-    body = hero(s['h1'], s['lead'], s['photo'], s['alt'], crumbs=[(s['name'], s['slug'])])
+    body = hero(s['h1'], s['lead'], s.get('hero', s['photo']), s['alt'], crumbs=[(s['name'], s['slug'])])
     body += band()
     body += f"""<section class="sec"><div class="wrap">{intro('Les prestations en détail', E(s['name']) + ' : <em>ce que nous réalisons</em>')}
 {tiles(s['items'], ITEM_ICONS[k])}</div></section>"""
@@ -407,7 +410,7 @@ def build_service(s):
 <p>{E(s['lead'])}</p>
 <ol class="numlist">{''.join(f'<li><span>0{k + 1}</span><div><b>{E(t)}</b><p>{E(p)}</p></div></li>' for k, (_, t, p) in enumerate(ATOUTS[:3]))}</ol>
 <ul class="tags">{''.join(f'<li>{E(t)}</li>' for t in s['for'])}</ul></div>
-<div class="split-img rv">{img(s['photo'], s['alt'], '(max-width:960px) 100vw, 50vw')}</div></div></section>"""
+<div class="split-img rv">{img(s.get('photo2', s['photo']), s['alt'], '(max-width:960px) 100vw, 50vw')}</div></div></section>"""
     body += f"""<section class="sec"><div class="wrap">{intro('Réalisations', 'Quelques <em>chantiers</em>')}{gallery(GAL_BY[k], GAL4)}</div></section>"""
     body += f"""<section class="sec sec-dark"><div class="wrap">{intro('Méthode', 'Comment se déroule <em>votre projet</em>')}{steps()}</div></section>"""
     body += zone_section('#devis')
@@ -417,12 +420,12 @@ def build_service(s):
     schema = [org_schema(), faq_schema(faqs), crumb_schema([('Accueil', ''), (s['name'], s['slug'])]),
               {"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'], "url": absu(s['slug']),
                "provider": {"@id": DOMAIN + "/#entreprise"}, "areaServed": "Vallée de la Maurienne, Savoie", "description": s['desc']}]
-    write(s['slug'], head(s['title'], s['desc'], s['slug'], schema=schema, preload=s['photo']) + header(s['slug']) + body + footer())
+    write(s['slug'], head(s['title'], s['desc'], s['slug'], schema=schema, preload=s.get('hero', s['photo'])) + header(s['slug']) + body + footer())
 
 def build_lp(s):
     k = s['k']
     faqs = s['faq'] + [FAQ_GENERALE[0], FAQ_GENERALE[2]]
-    body = f"""<section class="hero hero-lp"><div class="hero-bg">{img(s['photo'], s['alt'], '100vw', eager=True)}</div><div class="wrap hero-wrap">
+    body = f"""<section class="hero hero-lp"><div class="hero-bg">{img(s.get('hero', s['photo']), s['alt'], '100vw', eager=True)}</div><div class="wrap hero-wrap">
 <div class="hero-main">{eyebrow('BATINOVA · Maurienne')}<h1>{s['lp_h1']}</h1><p class="lead">{E(s['lp_lead'])}</p>{reas_list()}
 <p class="hero-call">Vous préférez appeler ?<a href="tel:{PHONE_INTL}">{PHONE}</a></p></div>
 <div id="devis">{form_card('LP ' + s['name'], k, title='Devis gratuit en 1 minute')}</div></div></section>"""
@@ -435,17 +438,17 @@ def build_lp(s):
     body += faq_section('Questions fréquentes', 'Avant de <em>vous lancer</em>', faqs)
     body += cta_band(lp=True)
     title = s['title'].replace(' | BATINOVA', '').replace('Fenêtres et menuiserie extérieure', 'Remplacement de fenêtres')
-    write(s['lp'], head(f'Devis {title[0].lower() + title[1:]} | BATINOVA', s['desc'], s['lp'], schema=[faq_schema(faqs)], index=False, preload=s['photo'])
+    write(s['lp'], head(f'Devis {title[0].lower() + title[1:]} | BATINOVA', s['desc'], s['lp'], schema=[faq_schema(faqs)], index=False, preload=s.get('hero', s['photo']))
           + header(lp=True) + body + footer(lp=True), sitemap=False)
 
 def build_realisations():
     body = hero('Nos <em>réalisations</em>', 'Menuiserie intérieure, habillages bois et agencements sur mesure réalisés par BATINOVA en Maurienne.',
-                'plan-bois-montagne', 'Plan de travail en bois et décor de montagne', crumbs=[('Nos réalisations', 'nos-realisations/')], small=True, ctas=False)
+                'plan-hero', 'Plan de travail en bois et décor de montagne', crumbs=[('Nos réalisations', 'nos-realisations/')], small=True, ctas=False)
     body += f"""<section class="sec"><div class="wrap">{gallery()}</div></section>"""
     body += cta_band()
     write('nos-realisations/', head('Réalisations de rénovation et de menuiserie | BATINOVA',
           'Habillages bois, verrières, portes intérieures et mobilier sur mesure réalisés par BATINOVA en Maurienne.', 'nos-realisations/',
-          schema=[org_schema(), crumb_schema([('Accueil', ''), ('Nos réalisations', 'nos-realisations/')])], preload='plan-bois-montagne')
+          schema=[org_schema(), crumb_schema([('Accueil', ''), ('Nos réalisations', 'nos-realisations/')])], preload='plan-hero')
           + header('nos-realisations/') + body + footer())
 
 def build_contact():

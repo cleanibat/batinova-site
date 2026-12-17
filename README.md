@@ -35,7 +35,7 @@ Redirections 301 (`.htaccess`) : `/122-2/` → `/confidentialite/`, `/hello-worl
 1. Accès Infomaniak (FTP/SSH de l'hébergement web) : en attente de Hugo.
 2. Mentions légales (`LEGAL` dans `src/data.py`, lignes masquées tant que vides) : capital social, n° de TVA, assureur décennale, médiateur de la consommation.
 3. Cuisines : confirmer avec Hugo qu'il assure la pose (page écrite « de l'étude à la pose »).
-4. Photos : aucune photo de menuiserie extérieure, de bardage de façade ni de cuisine ; les pages utilisent les photos intérieures existantes.
+4. Photos à demander à Hugo : une vraie cuisine posée (priorité : la page et la LP cuisine montrent le plan de travail en L, faute de mieux), des fenêtres ou portes extérieures, un bardage de façade. Cadrage : chaque photo a un point de cadrage dans `FOCUS` (`src/data.py`) ; les recadrages `plan-travail`, `plan-hero` et le triptyque intérieur sont générés par `tools/images.py`.
 5. Avis Google : aucun avis affiché (aucun trouvé) ; à ajouter s'il en a.
 6. Bandeau cookies (Consent Mode v2) à ajouter en même temps que GTM.
 

@@ -67,7 +67,7 @@ SERVICES = [
   'k': 'interieur', 'slug': 'menuiserie-interieure/', 'lp': 'devis/menuiserie-interieure/',
   'name': 'Menuiserie intérieure', 'short': 'Menuiserie intérieure',
   'form': 'Menuiserie intérieure',
-  'photo': 'verriere', 'alt': 'Verrière intérieure à cadre noir entre deux pièces',
+  'photo': 'verriere', 'hero': 'interieur-triptyque', 'alt': 'Verrière intérieure à cadre noir entre deux pièces',
   'card': 'Dressings, rangements, portes, verrières et meubles sur mesure, dessinés pour votre intérieur.',
   'title': 'Menuiserie intérieure sur mesure en Maurienne | BATINOVA',
   'desc': 'Dressings, placards sous pente, portes, verrières et meubles en bois sur mesure en Maurienne et en station. Devis gratuit.',
@@ -142,7 +142,7 @@ SERVICES = [
   'k': 'cuisine', 'slug': 'cuisine-sur-mesure/', 'lp': 'devis/cuisine/',
   'name': 'Cuisines sur mesure', 'short': 'Cuisine',
   'form': 'Cuisine',
-  'photo': 'plan-bois-montagne', 'alt': 'Plan de travail en bois en retour sous un décor de montagne',
+  'photo': 'plan-travail', 'photo2': 'plan-hero', 'hero': 'plan-hero', 'alt': 'Plan de travail en bois en L sous un décor de montagne',
   'card': 'Cuisines et plans de travail pensés pour votre pièce, de l’étude à la pose.',
   'title': 'Cuisine sur mesure en Maurienne | BATINOVA',
   'desc': 'Cuisine équipée et plans de travail sur mesure en Maurienne : étude de la pièce, choix des façades, pose. Devis gratuit.',
@@ -167,15 +167,21 @@ SERVICES = [
 SVC = {s['k']: s for s in SERVICES}
 
 # ------------------------------------------------------------------ réalisations (légendes reprises du site actuel)
+# Ordre pensé pour la galerie (paysage = grande case, portrait = case haute)
 REALISATIONS = [
     ('habillage-decor-alpin', 'Habillage bois et décor alpin', 'Les lames verticales entourent la fenêtre et le soubassement accompagne le décor de montagne.'),
     ('verriere', 'Verrière intérieure à cadre noir', 'Six panneaux vitrés laissent passer la lumière entre deux pièces.'),
     ('porte-bois', 'Porte intérieure en bois', 'Lames horizontales, montants verticaux et poignée dorée.'),
-    ('plan-bois-montagne', 'Plan de travail et décor de montagne', 'Un plan de travail en retour prolonge le cadre en bois du décor mural.'),
+    ('plan-hero', 'Plan de travail et décor de montagne', 'Un plan de travail en retour prolonge le cadre en bois du décor mural.'),
     ('chevet-bois', 'Chevet en bois avec prise intégrée', 'Le chevet occupe la largeur entre le lit et le mur, la prise en façade laisse le plateau libre.'),
-    ('habillage-fenetre', 'Chambre habillée de bois', 'Murs en lames de bois, fenêtre encadrée et soubassement.'),
     ('piece-de-vie', 'Pièce de vie rénovée', 'Sol clair, murs repris et ouverture vers la pièce voisine.'),
+    ('habillage-fenetre', 'Chambre habillée de bois', 'Murs en lames de bois, fenêtre encadrée et soubassement.'),
 ]
+# Point de cadrage (object-position, en %) : le sujet reste visible quel que soit le format de la case
+FOCUS = {
+    'verriere': (50, 22), 'chevet-bois': (50, 75), 'plan-bois-montagne': (50, 100), 'plan-travail': (70, 50), 'plan-hero': (72, 60),
+    'habillage-fenetre': (45, 40), 'porte-bois': (50, 55), 'habillage-decor-alpin': (40, 50), 'piece-de-vie': (50, 55),
+}
 
 # ------------------------------------------------------------------ arguments (faits tenables uniquement)
 ATOUTS = [
