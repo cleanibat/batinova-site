@@ -1,0 +1,30 @@
+{
+ "habillage-decor-alpin": [
+  1600,
+  1200
+ ],
+ "habillage-fenetre": [
+  1600,
+  1200
+ ],
+ "chevet-bois": [
+  1200,
+  1600
+ ],
+ "piece-de-vie": [
+  1600,
+  1200
+ ],
+ "plan-bois-montagne": [
+  1600,
+  1200
+ ],
+ "porte-bois": [
+  1200,
+  1600
+ ],
+ "verriere": [
+  1200,
+  1600
+ ]
+}

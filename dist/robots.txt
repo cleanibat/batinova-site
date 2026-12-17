@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /devis/
+Disallow: /merci/
+
+Sitemap: https://batinova-renov.fr/sitemap.xml
