@@ -7,6 +7,7 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 - Production : `python3 build.py` → `dist/` (à déployer chez Infomaniak, `.htaccess` et `contact.php` inclus)
 - Aperçu : `python3 build.py --preview` → `docs/` (servi par GitHub Pages)
 - Images : `python3 tools/images.py` (WebP 480/960/1600 depuis `sources/`, photos du WordPress actuel)
+- Carte de la zone : `python3 tools/carte.py` (53 communes des 5 intercommunalités de Maurienne, geo.api.gouv.fr ; Arc et routes © OpenStreetMap)
 
 ## Arborescence
 | Page | Adresse | Rôle |
@@ -15,10 +16,11 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 | Rénovation clé en main | `/renovation-cle-en-main/` (adresse WP conservée) | SEO |
 | Menuiserie intérieure | `/menuiserie-interieure/` (conservée) | SEO |
 | Menuiserie extérieure | `/menuiserie-exterieure/` (conservée) | SEO |
-| Bardage et habillage bois | `/bardage-habillage-bois/` (nouvelle) | SEO |
+| Bardage extérieur | `/bardage-exterieur/` (nouvelle) | SEO |
+| Habillage bois intérieur | `/habillage-bois-interieur/` (nouvelle) | SEO |
 | Cuisines sur mesure | `/cuisine-sur-mesure/` (nouvelle) | SEO |
 | Réalisations, Contact | `/nos-realisations/`, `/contact/` (conservées) | SEO |
-| 5 landing pages Google Ads | `/devis/renovation/`, `/devis/menuiserie-interieure/`, `/devis/menuiserie-exterieure/`, `/devis/bardage-bois/`, `/devis/cuisine/` | Ads : sans menu, formulaire dans le hero, noindex |
+| 6 landing pages Google Ads | `/devis/renovation/`, `/devis/menuiserie-interieure/`, `/devis/menuiserie-exterieure/`, `/devis/bardage-exterieur/`, `/devis/habillage-bois/`, `/devis/cuisine/` | Ads : sans menu, formulaire dans le hero, noindex |
 | Mentions légales, Confidentialité, Merci, 404 | | |
 
 Redirections 301 (`.htaccess`) : `/122-2/` → `/confidentialite/`, `/hello-world/`, `/category/*`, `/author/*`, flux RSS et anciens sitemaps Rank Math.
@@ -35,7 +37,7 @@ Redirections 301 (`.htaccess`) : `/122-2/` → `/confidentialite/`, `/hello-worl
 1. Accès Infomaniak (FTP/SSH de l'hébergement web) : en attente de Hugo.
 2. Mentions légales (`LEGAL` dans `src/data.py`, lignes masquées tant que vides) : capital social, n° de TVA, assureur décennale, médiateur de la consommation.
 3. Cuisines : confirmer avec Hugo qu'il assure la pose (page écrite « de l'étude à la pose »).
-4. Photos à demander à Hugo : une vraie cuisine posée (priorité : la page et la LP cuisine montrent le plan de travail en L, faute de mieux), des fenêtres ou portes extérieures, un bardage de façade. Cadrage : chaque photo a un point de cadrage dans `FOCUS` (`src/data.py`) ; les recadrages `plan-travail`, `plan-hero` et le triptyque intérieur sont générés par `tools/images.py`.
+4. Photos à demander à Hugo : une vraie cuisine posée (priorité : la page et la LP cuisine montrent le plan de travail en L, faute de mieux), des fenêtres ou portes extérieures, un bardage de façade (la page bardage montre en attendant un gros plan de lames intérieures). Cadrage : chaque photo a un point de cadrage dans `FOCUS` (`src/data.py`) ; les recadrages `plan-travail`, `plan-hero` et le triptyque intérieur sont générés par `tools/images.py`.
 5. Avis Google : aucun avis affiché (aucun trouvé) ; à ajouter s'il en a.
 6. Bandeau cookies (Consent Mode v2) à ajouter en même temps que GTM.
 

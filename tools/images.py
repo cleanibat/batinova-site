@@ -59,6 +59,14 @@ sizes['interieur-triptyque'] = list(tri.size)
 for w in WIDTHS:
     r = min(1, w / tri.size[0])
     tri.resize((round(tri.size[0] * r), round(tri.size[1] * r)), Image.LANCZOS).save(os.path.join(OUT, f'interieur-triptyque-{w}.webp'), 'WEBP', quality=80, method=6)
+# Gros plan des lames de bois verticales (mur sous la fenêtre) : visuel du bardage en attendant une photo de façade
+im = Image.open(os.path.join(SRC, PHOTOS['habillage-fenetre'])).convert('RGB')
+W_, H_ = im.size
+im = im.crop((int(W_ * .30), int(H_ * .43), int(W_ * .75), int(H_ * .625)))
+sizes['lames-bois'] = list(im.size)
+for w in (480, 960):
+    r = min(1, w / im.size[0])
+    im.resize((round(im.size[0] * r), round(im.size[1] * r)), Image.LANCZOS).save(os.path.join(OUT, f'lames-bois-{w}.webp'), 'WEBP', quality=82, method=6)
 json.dump(sizes, open(os.path.join(OUT, 'sizes.json'), 'w'), indent=1)
 
 # Logo : le « B » doré seul (colonnes 155-463 du logo horizontal transparent)

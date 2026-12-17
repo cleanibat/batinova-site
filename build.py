@@ -58,6 +58,7 @@ ITEM_ICONS = {
  'interieur': ['grid', 'door', 'window', 'ruler'],
  'exterieur': ['window', 'door', 'layers', 'tool'],
  'bardage': ['home', 'layers', 'ruler', 'mount'],
+ 'habillage': ['layers', 'home', 'ruler', 'mount'],
  'cuisine': ['ruler', 'layers', 'grid', 'tool'],
 }
 
@@ -139,7 +140,7 @@ def brand_html():
             f'<span><b>{BRAND}</b><small>Entreprise générale du bâtiment</small></span></a>')
 
 NAV = [('Rénovation', 'renovation-cle-en-main/'), ('Menuiserie intérieure', 'menuiserie-interieure/'),
-       ('Menuiserie extérieure', 'menuiserie-exterieure/'), ('Bardage bois', 'bardage-habillage-bois/'),
+       ('Menuiserie extérieure', 'menuiserie-exterieure/'), ('Bardage', 'bardage-exterieur/'), ('Habillage bois', 'habillage-bois-interieur/'),
        ('Cuisines', 'cuisine-sur-mesure/'), ('Réalisations', 'nos-realisations/')]
 
 def header(current='', lp=False):
@@ -219,7 +220,7 @@ def service_cards(exclude=None):
         n += 1
         out += (f'<a class="card rv" href="{u(s["slug"])}"><div class="card-img">{img(s["photo"], s["alt"], "(max-width:640px) 100vw, 50vw")}</div>'
                 f'<div class="card-ov"><span class="card-n">0{n}</span><h3>{E(s["name"])}</h3><p>{E(s["card"])}</p></div><span class="card-arr">{I["arrow"]}</span></a>')
-    return f'<div class="cards{" cards-4" if exclude else ""}">{out}</div>'
+    return f'<div class="cards{" cards-rest" if exclude else ""}">{out}</div>'
 
 def tiles(items, icons=None, cls=''):
     return f'<div class="feats {cls}">' + ''.join(
@@ -249,7 +250,20 @@ def faq_section(eb, h2, items, cta='#devis'):
 <p>Une autre question ? Appelez-nous ou écrivez-nous sur WhatsApp.</p><div class="btns"><a class="btn btn-dark" href="{cta}">Demander un devis {I['arrow']}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{PHONE}</a></div></div>
 {faq(items)}</div></section>"""
 
-MAP_SRC = 'https://maps.google.com/maps?ll=45.26,6.50&z=10&t=m&hl=fr&output=embed'
+CARTE = json.load(open(os.path.join(ROOT, 'assets/img/carte.json')))
+
+def carte():
+    pins = ''
+    for p in CARTE['places']:
+        lab = f'<b class="lab {p["side"]}{"" if p["mobile"] else " dk"}">{E(p["name"])}</b>' if p['side'] else ''
+        pins += f'<span class="pin {p["kind"]}" style="left:{p["x"]}%;top:{p["y"]}%" title="{E(p["name"])}"><i></i>{lab}</span>'
+    labels = ''.join(f'<span class="mlabel {l["cls"]}" style="left:{l["pos"][0]}%;top:{l["pos"][1]}%">{E(l["text"])}</span>' for l in CARTE['labels'])
+    srcs = ', '.join(f"{u(f'assets/img/carte-zone-{w}.webp')} {w}w" for w in (800, 1400, 2000))
+    return (f'<figure class="carte" style="aspect-ratio:{CARTE["ratio"]}"><img src="{u("assets/img/carte-zone-1400.webp")}" srcset="{srcs}" '
+            f'sizes="(max-width:980px) 100vw, 640px" alt="Carte de la zone d’intervention de BATINOVA : toute la vallée de la Maurienne, en Savoie" loading="lazy" decoding="async">'
+            f'{labels}{pins}</figure>'
+            '<p class="carte-leg"><span><i class="lg-zone"></i>Zone d’intervention</span><span><i class="lg-ville"></i>Ville</span><span><i class="lg-station"></i>Station</span>'
+            '<span class="osm">Fond © OpenStreetMap</span></p>')
 
 def zone_section(cta_href=None):
     cta = cta_href or u('contact/')
@@ -257,10 +271,10 @@ def zone_section(cta_href=None):
     towns = ''.join(f'<li>{E(t)}</li>' for t in dict.fromkeys(names))
     return f"""<section class="sec sec-cream"><div class="wrap zone">
 <div class="rv">{eyebrow('Zone d’intervention')}<h2>Toute la Maurienne, <em>en station comme en vallée</em></h2>
-<p>De La Chambre à Val-Cenis, nous intervenons dans toute la vallée et dans ses stations, pour les résidences principales comme secondaires.</p>
+<p>D’Aiguebelle à Bonneval-sur-Arc, nous intervenons dans toutes les communes de la vallée et dans ses stations, pour les résidences principales comme secondaires.</p>
 <ul class="towns">{towns}</ul>
 <a class="btn btn-dark" href="{cta}">Vérifier pour ma commune {I['arrow']}</a></div>
-<div class="zone-map rv"><iframe src="{MAP_SRC}" title="Carte de la vallée de la Maurienne" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>"""
+<div class="zone-map rv">{carte()}</div></div></section>"""
 
 def cta_band(lp=False):
     devis = '#devis' if lp else u('contact/')
@@ -362,7 +376,8 @@ GAL_BY = {
  'renovation': ['piece-de-vie', 'verriere', 'habillage-decor-alpin', 'habillage-fenetre'],
  'interieur': ['plan-hero', 'verriere', 'porte-bois', 'chevet-bois'],
  'exterieur': ['habillage-fenetre', 'porte-bois', 'habillage-decor-alpin', 'piece-de-vie'],
- 'bardage': ['habillage-decor-alpin', 'porte-bois', 'habillage-fenetre', 'plan-hero'],
+ 'bardage': ['habillage-fenetre', 'porte-bois', 'habillage-decor-alpin', 'plan-hero'],
+ 'habillage': ['habillage-decor-alpin', 'porte-bois', 'habillage-fenetre', 'plan-hero'],
  'cuisine': ['plan-hero', 'verriere', 'piece-de-vie', 'porte-bois'],
 }
 GAL4 = ['w2 h2', 'h2', '', '']
