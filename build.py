@@ -249,25 +249,18 @@ def faq_section(eb, h2, items, cta='#devis'):
 <p>Une autre question ? Appelez-nous ou écrivez-nous sur WhatsApp.</p><div class="btns"><a class="btn btn-dark" href="{cta}">Demander un devis {I['arrow']}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{PHONE}</a></div></div>
 {faq(items)}</div></section>"""
 
-def ligne():
-    rows = ''
-    for k, (ville, stations) in enumerate(LIGNE):
-        st = ''.join(f'<li>{E(x)}</li>' for x in stations)
-        hub = ' hub' if ville == 'Saint-Jean-de-Maurienne' else ''
-        rows += (f'<li class="stop{hub}"><span class="dot" aria-hidden="true"></span><div><b>{E(ville)}</b>'
-                 + (f'<ul class="stations" aria-label="Stations">{st}</ul>' if st else '<small>Station de Haute-Maurienne</small>') + '</div></li>')
-    return (f'<div class="ligne"><p class="ligne-end">{I["arrow"]}Vers Chambéry · Albertville</p>'
-            f'<ol class="stops">{rows}</ol><p class="ligne-end end">Vers l’Italie · col du Mont-Cenis</p>'
-            f'<p class="ligne-leg"><span><i class="lg-v"></i>Vallée</span><span><i class="lg-s"></i>Stations desservies</span></p></div>')
+MAP_SRC = 'https://maps.google.com/maps?ll=45.26,6.50&z=10&t=m&hl=fr&output=embed'
 
 def zone_section(cta_href=None):
     cta = cta_href or u('contact/')
+    names = ['Saint-Jean-de-Maurienne', 'La Chambre', 'Saint-Michel-de-Maurienne', 'Modane'] + ZONE_STATIONS
+    towns = ''.join(f'<li>{E(t)}</li>' for t in dict.fromkeys(names))
     return f"""<section class="sec sec-cream"><div class="wrap zone">
 <div class="rv">{eyebrow('Zone d’intervention')}<h2>Toute la Maurienne, <em>en station comme en vallée</em></h2>
-<p>De La Chambre à Val-Cenis, nous intervenons dans les villes de la vallée et dans les stations qu’elles desservent, pour les résidences principales comme secondaires.</p>
-<p>Votre commune n’apparaît pas ? Elle est très probablement couverte : demandez-nous.</p>
+<p>De La Chambre à Val-Cenis, nous intervenons dans toute la vallée et dans ses stations, pour les résidences principales comme secondaires.</p>
+<ul class="towns">{towns}</ul>
 <a class="btn btn-dark" href="{cta}">Vérifier pour ma commune {I['arrow']}</a></div>
-<div class="zone-map rv">{ligne()}</div></div></section>"""
+<div class="zone-map rv"><iframe src="{MAP_SRC}" title="Carte de la vallée de la Maurienne" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>"""
 
 def cta_band(lp=False):
     devis = '#devis' if lp else u('contact/')
