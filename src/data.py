@@ -215,7 +215,41 @@ ATOUTS = [
     ('phone', 'Suivi à distance', 'Photos et points d’étape par WhatsApp si vous n’êtes pas sur place.'),
     ('ruler', 'Sur mesure', 'Chaque menuiserie est dessinée pour vos dimensions et vos usages.'),
 ]
-REASSURANCE = ['Devis gratuit', 'Sans engagement', 'Suivi à distance', 'Toute la Maurienne']
+REASSURANCE = ['Noté 4,9/5 sur Google', 'Devis gratuit, sans engagement', 'Suivi à distance', 'Toute la Maurienne']
+
+# Avis Google réels (fiche « Batinova SAS », relevés le 17/12/2026 : 4,9/5, 12 avis).
+# Sélection : pas d'avis signés du nom de famille de Hugo, un seul avis par famille.
+GOOGLE_NOTE, GOOGLE_NB = '4,9', 12
+GOOGLE_URL = 'https://maps.google.com/?cid=18244678549197966619'
+AVIS = [
+    ('François D.', 5, 'Super expérience avec Hugo, les travaux ont été réalisés parfaitement et dans les temps énoncés.'),
+    ('Vanessa V.', 4, 'Belle réalisation, entreprise sérieuse, bon rapport qualité du travail / tarif, délais du chantier respectés.'),
+    ('Christelle', 5, 'Très satisfaite du travail réalisé pour la rénovation de ma salle de bain. Entreprise très sérieuse. Je recommande.'),
+    ('Pascal D.', 5, 'Prestations très satisfaisantes et réalisées conformément à nos souhaits, merci beaucoup.'),
+    ('Julie M.', 5, 'Très beau faux plafond, merci pour tout. Entreprise sérieuse.'),
+    ('Anne D.', 5, 'Super pose d’un parquet, très bon travail.'),
+]
+
+# Page architectes et professionnels
+PRO_METIERS = ['Architecte', 'Architecte d’intérieur', 'Maître d’œuvre', 'Agence ou conciergerie', 'Syndic ou gestionnaire', 'Commerce ou hébergement', 'Promoteur ou investisseur', 'Autre']
+PRO_CIBLES = [
+    ('Architectes et architectes d’intérieur', 'Nous exécutons vos plans et vos détails de menuiserie, et vous alertons dès que le bâti réserve une surprise.'),
+    ('Maîtres d’œuvre', 'Un lot menuiserie ou agencement, ou une rénovation complète coordonnée par un seul interlocuteur.'),
+    ('Agences, conciergeries et gestionnaires', 'Rénovation et rafraîchissement des logements que vous gérez, organisés entre deux saisons.'),
+    ('Commerces et hébergements', 'Agencement et habillage bois de vos espaces, avec des travaux planifiés selon votre saison.'),
+]
+PRO_ATOUTS = [
+    ('Un interlocuteur unique', 'La même personne suit le chantier, du devis à la réception, et répond à vos questions.'),
+    ('Des devis détaillés', 'Interventions, matériaux et prix poste par poste, pour vos propres chiffrages et vos clients.'),
+    ('Un suivi en photos', 'Points d’étape par WhatsApp : vous suivez l’avancement sans monter sur le chantier.'),
+    ('Des délais tenus', 'C’est ce que nos clients soulignent le plus souvent dans leurs avis Google.'),
+]
+PRO_FAQ = [
+    ('Quels travaux pouvez-vous prendre en charge ?', 'Rénovation clé en main, menuiserie intérieure et extérieure, bardage extérieur, habillage bois intérieur et cuisines sur mesure.'),
+    ('Intervenez-vous dans les stations ?', 'Oui, dans toute la Maurienne : Saint-Jean-de-Maurienne, Modane, La Toussuire, Le Corbier, Saint-Sorlin-d’Arves, Valloire et les autres communes de la vallée.'),
+    ('Comment démarrer une collaboration ?', 'Présentez-vous avec le formulaire ou appelez-nous. Nous convenons d’un premier échange sur vos projets et votre façon de travailler.'),
+    ('Pouvez-vous chiffrer à partir de plans ?', 'Oui. Envoyez vos plans, descriptifs ou photos : ils nous permettent de préparer un devis détaillé.'),
+]
 
 ETAPES = [
     ('Premier échange', 'Décrivez votre bien, son emplacement et vos envies, par téléphone, WhatsApp ou formulaire.'),

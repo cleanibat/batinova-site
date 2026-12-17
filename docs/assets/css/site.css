@@ -271,6 +271,7 @@ p{margin:0 0 1em}
 .contact-lines a:hover{color:var(--gold2)}
 .contact-lines svg{width:18px;height:18px;color:var(--gold2)}
 .form-card{background:#fff;border-radius:var(--r-lg);padding:36px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);color:var(--text)}
+.sec-dark .form-card h3,.hero .form-card h3{color:var(--ink)}
 .form-card h3{font-size:1.5rem;letter-spacing:-.03em;margin-bottom:4px}
 .form-card .sub{font-size:.92rem;color:var(--mute);margin:0 0 18px}
 .progress{display:flex;gap:6px;margin:0 0 26px}
@@ -441,3 +442,37 @@ main>.sec:first-child{padding-top:190px}
   .mbar .m-tel{background:rgba(255,255,255,.08)}.mbar .m-wa{background:#1fa855}.mbar .m-devis{background:var(--gold);color:var(--ink)}
   .menu-open .mbar{display:none}
 }
+
+/* Avis Google */
+.avis{display:grid;grid-template-columns:minmax(260px,.8fr) 2fr;gap:56px;align-items:start}
+.avis-side{position:sticky;top:110px}
+.avis-side h2{margin-bottom:28px}
+.avis-score{display:flex;align-items:center;gap:18px;margin:0 0 30px}
+.avis-score>b{font-family:var(--h);font-size:4.6rem;line-height:.9;letter-spacing:-.05em;color:var(--ink);font-weight:700}
+.avis-score span{display:block;margin-top:8px;font-size:.92rem;color:var(--mute)}
+.stars{display:inline-flex;gap:3px}
+.stars svg{width:18px;height:18px;fill:var(--gold)}
+.stars svg.off{fill:#d9cfbe}
+.avis-score .stars svg{width:22px;height:22px}
+.g-logo{width:16px;height:16px;flex:none}
+.avis-side .btn{gap:10px}
+.avis-side .btn .g-logo{width:18px;height:18px}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.avis-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px 22px;display:flex;flex-direction:column;gap:16px}
+.sec-cream .avis-card{border-color:transparent;box-shadow:0 1px 2px rgba(18,17,16,.04)}
+.avis-card blockquote{margin:0;flex:1;font-size:1rem;line-height:1.55;color:var(--ink)}
+.avis-card figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem}
+.avis-card figcaption b{font-family:var(--h);font-weight:600;color:var(--ink)}
+.avis-card figcaption span{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:.8rem}
+@media (max-width:1100px){.avis-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+ .avis{grid-template-columns:1fr;gap:30px}
+ .avis-side{position:static}
+ .avis-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -28px;padding:0 28px 6px;scroll-padding:0 28px;scrollbar-width:none}
+ .avis-grid::-webkit-scrollbar{display:none}
+ .avis-card{flex:0 0 82%;scroll-snap-align:start}
+}
+/* Formulaire pros */
+@media (max-width:640px){.avis-grid{margin:0 -20px;padding:0 20px 6px;scroll-padding:0 20px}}
+.devis.pro .opts{grid-template-columns:1fr 1fr}
+.devis.pro .opt span{min-height:46px}

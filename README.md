@@ -20,6 +20,7 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 | Habillage bois intérieur | `/habillage-bois-interieur/` (nouvelle) | SEO |
 | Cuisines sur mesure | `/cuisine-sur-mesure/` (nouvelle) | SEO |
 | Réalisations, Contact | `/nos-realisations/`, `/contact/` (conservées) | SEO |
+| Page architectes et pros | `/architectes-professionnels/` | Partenaires (architectes, maîtres d'œuvre, agences, conciergeries) : formulaire pro, Source « Architectes et professionnels », activité et société ajoutées au message |
 | 6 landing pages Google Ads | `/devis/renovation/`, `/devis/menuiserie-interieure/`, `/devis/menuiserie-exterieure/`, `/devis/bardage-exterieur/`, `/devis/habillage-bois/`, `/devis/cuisine/` | Ads : sans menu, formulaire dans le hero, noindex |
 | Mentions légales, Confidentialité, Merci, 404 | | |
 
@@ -38,7 +39,7 @@ Redirections 301 (`.htaccess`) : `/122-2/` → `/confidentialite/`, `/hello-worl
 2. Mentions légales (`LEGAL` dans `src/data.py`, lignes masquées tant que vides) : capital social, n° de TVA, assureur décennale, médiateur de la consommation.
 3. Cuisines : confirmer avec Hugo qu'il assure la pose (page écrite « de l'étude à la pose »).
 4. Photos à demander à Hugo : une vraie cuisine posée (priorité : la page et la LP cuisine montrent le plan de travail en L, faute de mieux), des fenêtres ou portes extérieures, un bardage de façade (la page bardage montre en attendant un gros plan de lames intérieures). Cadrage : chaque photo a un point de cadrage dans `FOCUS` (`src/data.py`) ; les recadrages `plan-travail`, `plan-hero` et le triptyque intérieur sont générés par `tools/images.py`.
-5. Avis Google : aucun avis affiché (aucun trouvé) ; à ajouter s'il en a.
+5. Avis Google : 6 vrais avis affichés (fiche « Batinova SAS », 4,9/5, 12 avis relevés le 17/12/2026, `AVIS` dans `src/data.py`). Avis signés Simon écartés (même nom que Hugo). Mettre à jour la note et le nombre quand de nouveaux avis arrivent.
 6. Bandeau cookies (Consent Mode v2) à ajouter en même temps que GTM.
 
 `contact.php` n'a pas pu être exécuté en local (pas de PHP sur le Mac) : test réel à faire chez Infomaniak.

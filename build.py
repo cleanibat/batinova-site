@@ -157,7 +157,7 @@ def header(current='', lp=False):
 <div class="hdr-cta">{tel}<a class="btn btn-gold btn-sm" href="{u('contact/')}">Devis gratuit</a></div>
 <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div></header>
 <nav class="mnav" id="mnav" aria-label="Menu mobile">{mnav}<a class="btn btn-gold btn-block" href="{u('contact/')}">Demander un devis gratuit {I['arrow']}</a>
-<p class="mnav-tel"><a href="tel:{PHONE_INTL}">{PHONE}</a> · <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></p></nav>
+<p class="mnav-tel"><a href="{u(PRO_SLUG)}">Architectes et pros</a> · <a href="tel:{PHONE_INTL}">{PHONE}</a> · <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></p></nav>
 <main id="contenu">"""
 
 def mbar(lp=False):
@@ -184,7 +184,7 @@ def footer(lp=False):
 <div>{brand_html()}<p>Rénovation clé en main, menuiserie et agencement sur mesure, en station comme en vallée.</p></div>
 <div><h4>Services</h4><ul>{svc}</ul></div>
 <div><h4>Maurienne</h4><ul>{towns}</ul></div>
-<div><h4>Contact</h4><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{u('nos-realisations/')}">Réalisations</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{u('nos-realisations/')}">Réalisations</a></li><li><a href="{u(PRO_SLUG)}">Architectes et pros</a></li></ul></div>
 </div>
 <p class="wordmark" aria-hidden="true">BATINOVA</p>
 <div class="ftr-bottom"><span>© {year} {BRAND} · Entreprise générale du bâtiment</span><span><a href="{u('mentions-legales/')}">Mentions légales</a> · <a href="{u('confidentialite/')}">Confidentialité</a></span></div></div></footer>
@@ -282,6 +282,24 @@ def cta_band(lp=False):
 <div class="cta-in">{eyebrow('Devis gratuit')}<h2>Un projet en Maurienne ? <em>Parlons-en.</em></h2><p>Décrivez-le en une minute, ou appelez-nous directement.</p>
 <div class="btns"><a class="btn btn-gold" href="{devis}">Demander mon devis {I['arrow']}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{PHONE}</a></div></div></div></div></section>"""
 
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>'
+G_LOGO = ('<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/>'
+          '<path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.8-12.3-9H4.4v5.7C8 41.1 15.4 46 24 46z"/>'
+          '<path fill="#FBBC05" d="M11.7 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.4C2.9 17 2 20.4 2 24s.9 7 2.4 10z"/>'
+          '<path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14l7.3 5.7c1.7-5.2 6.6-8.9 12.3-8.9z"/></svg>')
+
+def stars(n=5):
+    return f'<span class="stars" role="img" aria-label="{n} étoiles sur 5">' + ''.join(STAR if k < n else STAR.replace('<svg', '<svg class="off"') for k in range(5)) + '</span>'
+
+def avis_section(cls='sec-cream', items=None):
+    cards = ''.join(f'<figure class="avis-card rv">{stars(n)}<blockquote>« {E(t)} »</blockquote><figcaption><b>{E(a)}</b><span>{G_LOGO}Avis Google</span></figcaption></figure>'
+                    for a, n, t in (items or AVIS))
+    return f"""<section class="sec {cls}"><div class="wrap avis">
+<div class="avis-side rv">{eyebrow('Avis clients')}<h2>Ce que disent <em>nos clients</em></h2>
+<div class="avis-score"><b>{GOOGLE_NOTE}</b><div>{stars(5)}<span>{GOOGLE_NB} avis sur Google</span></div></div>
+<a class="btn btn-ghost" href="{GOOGLE_URL}" target="_blank" rel="noopener">{G_LOGO}Voir tous les avis</a></div>
+<div class="avis-grid">{cards}</div></div></section>"""
+
 # ------------------------------------------------------------------ formulaire
 def form_card(source, preset=None, title='Votre devis gratuit', sub='Réponse par téléphone ou e-mail. Gratuit et sans engagement.'):
     preview_attr = f' data-preview="{u("merci/")}"' if PREVIEW else ''
@@ -320,6 +338,31 @@ def form_card(source, preset=None, title='Votre devis gratuit', sub='Réponse pa
  {note}
 </form>"""
 
+def pro_form():
+    preview_attr = f' data-preview="{u("merci/")}"' if PREVIEW else ''
+    metiers = ''.join(f'<label class="opt"><input type="radio" name="Métier" value="{E(m)}" required><span>{E(m)}</span></label>' for m in PRO_METIERS)
+    note = '<p class="preview-note">Aperçu : l’envoi est simulé. Une fois en ligne, la demande arrive par e-mail.</p>' if PREVIEW else ''
+    return f"""<form class="form-card devis pro" id="devis-form" method="post" action="{u('contact.php')}" enctype="multipart/form-data"{preview_attr}>
+ <h3>Présentez-vous</h3><p class="sub">Nous vous rappelons pour parler de vos projets.</p>
+ <p class="f-alert" role="alert" hidden></p>
+ <input type="hidden" name="Source" value="Architectes et professionnels"><input type="hidden" name="Projet" value="Partenariat professionnel"><input type="hidden" name="_t" value=""><input type="hidden" name="gclid" value=""><input type="hidden" name="utm" value="">
+ <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+ <div class="f-step">
+  <fieldset><legend>Votre activité</legend><div class="opts" data-need-one>{metiers}</div></fieldset>
+  <div class="row"><div class="fld"><label for="p-soc">Société</label><input id="p-soc" name="Société" autocomplete="organization"></div>
+  <div class="fld"><label for="p-nom">Nom et prénom</label><input id="p-nom" name="Nom" required autocomplete="name"></div></div>
+  <div class="row"><div class="fld"><label for="p-tel">Téléphone</label><input id="p-tel" name="Téléphone" type="tel" required autocomplete="tel" pattern="[0-9 +.()-]{{10,}}" placeholder="06 12 34 56 78"></div>
+  <div class="fld"><label for="p-mail">E-mail</label><input id="p-mail" name="Email" type="email" autocomplete="email"></div></div>
+  <div class="fld"><label for="p-msg">Vos projets en quelques mots <i>(facultatif)</i></label><textarea id="p-msg" name="Message" placeholder="Ex. rénovation d’appartements en station, lot menuiserie sur un chalet, plans à chiffrer…"></textarea></div>
+  <div class="fld"><label for="p-files">Plans ou descriptifs <i>(facultatif)</i></label><input id="p-files" type="file" name="photos[]" accept="image/*,application/pdf" multiple></div>
+  <p class="f-err">Choisissez votre activité et indiquez votre nom et un numéro de téléphone valide.</p>
+  <div class="f-nav"><button class="btn btn-gold" type="submit">Être rappelé {I['arrow']}</button></div>
+  <p class="consent">Vos informations servent uniquement à vous recontacter. <a href="{u('confidentialite/')}">Confidentialité</a></p>
+ </div>
+ <p class="f-or">Plus simple ? <a href="{WHATSAPP}" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a></p>
+ {note}
+</form>"""
+
 def quote_section(source, preset=None, h2='Parlons de votre <em>projet</em>'):
     return f"""<section class="sec sec-dark" id="devis"><div class="wrap quote">
 <div class="quote-side rv">{eyebrow('Devis gratuit')}<h2>{h2}</h2>
@@ -332,14 +375,14 @@ def quote_section(source, preset=None, h2='Parlons de votre <em>projet</em>'):
 <div class="contact-lines"><a href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{I['wa']}WhatsApp</a><a href="mailto:{EMAIL}">{I['mail']}{EMAIL}</a></div>
 </div><div class="rv">{form_card(source, preset)}</div></div></section>"""
 
-def hero(h1, lead, photo, alt, crumbs=None, small=False, ctas=True, xl=False):
+def hero(h1, lead, photo, alt, crumbs=None, small=False, ctas=True, xl=False, cta=('Demander un devis gratuit', '#devis')):
     cr = ''
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Fil d’Ariane"><a href="' + u() + '">Accueil</a><b>/</b>' + '<b>/</b>'.join(
             (f'<a href="{u(p)}">{E(n)}</a>' if k < len(crumbs) - 1 else f'<span aria-current="page">{E(n)}</span>') for k, (n, p) in enumerate(crumbs)) + '</nav>'
     c = ''
     if ctas:
-        c = f'<div class="hero-ctas"><a class="btn btn-gold" href="#devis">Demander un devis gratuit {I["arrow"]}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{I["phone"]}{PHONE}</a></div>'
+        c = f'<div class="hero-ctas"><a class="btn btn-gold" href="{cta[1]}">{cta[0]} {I["arrow"]}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{I["phone"]}{PHONE}</a></div>'
     foot = f'<div class="hero-foot">{reas_list()}<span class="scroll-cue" aria-hidden="true">Défiler</span></div>' if ctas else ''
     cls = ' hero-sm' if small else (' hero-xl' if xl else '')
     return f"""<section class="hero{cls}"><div class="hero-bg">{img(photo, alt, '100vw', eager=True)}</div><div class="wrap hero-wrap">
@@ -352,16 +395,17 @@ def build_home():
                 'Rénovation clé en main, menuiserie et agencement sur mesure en Maurienne. BATINOVA transforme votre appartement, votre chalet ou votre maison, en station comme en vallée.',
                 'habillage-decor-alpin', 'Chambre de chalet habillée de bois avec décor de montagne', xl=True)
     body += band()
-    body += f"""<section class="sec"><div class="wrap">{intro('Nos savoir-faire', 'Cinq métiers, <em>un seul interlocuteur</em>', 'De la rénovation complète à la pose d’une porte, nous coordonnons votre projet du premier croquis aux finitions.')}
+    body += f"""<section class="sec"><div class="wrap">{intro('Nos savoir-faire', 'Six métiers, <em>un seul interlocuteur</em>', 'De la rénovation complète à la pose d’une porte, nous coordonnons votre projet du premier croquis aux finitions.')}
 {service_cards()}</div></section>"""
     body += f"""<section class="sec sec-cream"><div class="wrap split">
 <div class="split-img tall rv">{img('porte-bois', 'Porte intérieure en bois à lames horizontales', '(max-width:960px) 100vw, 50vw')}</div>
 <div class="rv">{eyebrow('Pourquoi BATINOVA')}<h2>À vos côtés, <em>même à distance</em></h2>
 <p>Particuliers, propriétaires de résidences secondaires, investisseurs ou professionnels : un interlocuteur principal coordonne les interventions et suit avec vous les choix de matériaux et de finitions.</p>
 <ol class="numlist">{''.join(f'<li><span>0{k + 1}</span><div><b>{E(t)}</b><p>{E(p)}</p></div></li>' for k, (_, t, p) in enumerate(ATOUTS))}</ol>
-<a class="btn btn-dark" href="#devis">Parler de mon projet {I['arrow']}</a></div></div></section>"""
+<div class="btns"><a class="btn btn-dark" href="#devis">Parler de mon projet {I['arrow']}</a><a class="btn btn-ghost" href="{u(PRO_SLUG)}">Vous êtes architecte ou pro ?</a></div></div></div></section>"""
     body += f"""<section class="sec"><div class="wrap">{intro('Au fil des chantiers', 'Nos <em>réalisations</em>', 'Habillages bois, verrières, portes et mobilier sur mesure réalisés en Maurienne.')}
 {gallery()}<p class="more-row"><a class="btn btn-ghost" href="{u('nos-realisations/')}">Voir toutes les réalisations {I['arrow']}</a></p></div></section>"""
+    body += avis_section()
     body += f"""<section class="sec sec-dark"><div class="wrap">{intro('Méthode', 'Du premier échange <em>aux finitions</em>')}{steps()}</div></section>"""
     body += zone_section('#devis')
     body += faq_section('Questions fréquentes', 'Vos questions, <em>nos réponses</em>', FAQ_GENERALE)
@@ -396,6 +440,7 @@ def build_service(s):
 <ul class="tags">{''.join(f'<li>{E(t)}</li>' for t in s['for'])}</ul></div>
 <div class="split-img rv">{img(s.get('photo2', s['photo']), s['alt'], '(max-width:960px) 100vw, 50vw')}</div></div></section>"""
     body += f"""<section class="sec"><div class="wrap">{intro('Réalisations', 'Quelques <em>chantiers</em>')}{gallery(GAL_BY[k], GAL4)}</div></section>"""
+    body += avis_section()
     body += f"""<section class="sec sec-dark"><div class="wrap">{intro('Méthode', 'Comment se déroule <em>votre projet</em>')}{steps()}</div></section>"""
     body += zone_section('#devis')
     body += faq_section('Questions fréquentes', 'Vos questions, <em>nos réponses</em>', faqs)
@@ -416,6 +461,7 @@ def build_lp(s):
     body += band()
     body += f"""<section class="sec"><div class="wrap">{intro('Ce que nous réalisons', E(s['name']) + ' <em>en Maurienne</em>')}{tiles(s['items'], ITEM_ICONS[k])}</div></section>"""
     body += f"""<section class="sec sec-cream"><div class="wrap">{intro('Nos réalisations', 'Le travail <em>en images</em>')}{gallery(GAL_BY[k], GAL4)}</div></section>"""
+    body += avis_section('')
     body += f"""<section class="sec sec-dark"><div class="wrap">{intro('Pourquoi BATINOVA', 'Un interlocuteur, <em>du devis aux finitions</em>')}{atouts_tiles()}</div></section>"""
     body += f"""<section class="sec"><div class="wrap">{intro('Méthode', 'Trois étapes, <em>c’est tout</em>')}{steps()}</div></section>"""
     body += zone_section('#devis')
@@ -424,6 +470,38 @@ def build_lp(s):
     title = s['title'].replace(' | BATINOVA', '').replace('Fenêtres et menuiserie extérieure', 'Remplacement de fenêtres')
     write(s['lp'], head(f'Devis {title[0].lower() + title[1:]} | BATINOVA', s['desc'], s['lp'], schema=[faq_schema(faqs)], index=False, preload=s.get('hero', s['photo']))
           + header(lp=True) + body + footer(lp=True), sitemap=False)
+
+PRO_SLUG = 'architectes-professionnels/'
+def build_pro():
+    body = hero('Architectes et professionnels : <em>un partenaire fiable en Maurienne</em>',
+                'Architectes, maîtres d’œuvre, agences et conciergeries : confiez-nous l’exécution de vos chantiers de rénovation, de menuiserie et d’agencement, en station comme en vallée.',
+                'interieur-triptyque', 'Verrière, porte en bois et chevet sur mesure réalisés par BATINOVA', crumbs=[('Architectes et professionnels', PRO_SLUG)],
+                cta=('Devenir partenaire', '#devis'))
+    body += band()
+    body += f"""<section class="sec"><div class="wrap">{intro('Pour qui', 'Vous concevez, <em>nous réalisons</em>', 'Nous travaillons aux côtés des professionnels qui portent des projets en Maurienne.')}
+{tiles(PRO_CIBLES)}</div></section>"""
+    body += f"""<section class="sec sec-cream"><div class="wrap split">
+<div class="split-img tall rv">{img('verriere', 'Verrière intérieure à cadre noir', '(max-width:960px) 100vw, 50vw')}</div>
+<div class="rv">{eyebrow('Travailler ensemble')}<h2>Ce que nous vous <em>apportons</em></h2>
+<p>Un artisan disponible et joignable, qui connaît les contraintes des chantiers de montagne : accès en station, résidences vacantes, saisons.</p>
+<ol class="numlist">{''.join(f'<li><span>0{k + 1}</span><div><b>{E(t)}</b><p>{E(p)}</p></div></li>' for k, (t, p) in enumerate(PRO_ATOUTS))}</ol>
+<a class="btn btn-dark" href="#devis">Nous présenter un projet {I['arrow']}</a></div></div></section>"""
+    body += f"""<section class="sec"><div class="wrap">{intro('Nos savoir-faire', 'Six métiers, <em>un seul interlocuteur</em>')}{service_cards()}</div></section>"""
+    body += avis_section()
+    body += f"""<section class="sec sec-dark" id="devis"><div class="wrap quote">
+<div class="quote-side rv">{eyebrow('Partenariat')}<h2>Parlons de <em>vos projets</em></h2>
+<p>Quelques informations suffisent. Nous vous rappelons pour faire connaissance et voir comment travailler ensemble.</p>
+<ul class="checks">
+ <li>{I['check']}<span><b>Plans et descriptifs bienvenus</b><br>Joignez-les au formulaire pour un premier chiffrage.</span></li>
+ <li>{I['check']}<span><b>Toute la Maurienne</b><br>De Saint-Jean-de-Maurienne aux stations.</span></li>
+</ul>
+<div class="contact-lines"><a href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{I['wa']}WhatsApp</a><a href="mailto:{EMAIL}">{I['mail']}{EMAIL}</a></div>
+</div><div class="rv">{pro_form()}</div></div></section>"""
+    body += faq_section('Questions fréquentes', 'Avant de <em>travailler ensemble</em>', PRO_FAQ)
+    schema = [org_schema(), faq_schema(PRO_FAQ), crumb_schema([('Accueil', ''), ('Architectes et professionnels', PRO_SLUG)])]
+    write(PRO_SLUG, head('Artisan partenaire des architectes en Maurienne | BATINOVA',
+          'Architectes, maîtres d’œuvre, agences et conciergeries : BATINOVA réalise vos chantiers de rénovation, menuiserie et agencement en Maurienne.',
+          PRO_SLUG, schema=schema, preload='interieur-triptyque') + header(PRO_SLUG) + body + footer())
 
 def build_realisations():
     body = hero('Nos <em>réalisations</em>', 'Menuiserie intérieure, habillages bois et agencements sur mesure réalisés par BATINOVA en Maurienne.',
@@ -550,7 +628,7 @@ def main():
     build_home()
     for s in SERVICES:
         build_service(s); build_lp(s)
-    build_realisations(); build_contact(); build_legal(); build_privacy(); build_merci(); build_404()
+    build_realisations(); build_pro(); build_contact(); build_legal(); build_privacy(); build_merci(); build_404()
     build_files()
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print(f'{"Aperçu" if PREVIEW else "Production"} : {OUT} ({n} fichiers, {len(SITEMAP)} pages indexables)')

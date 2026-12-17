@@ -38,6 +38,9 @@ function v($k, $max = 200) {
 $projet = v('Projet'); $bien = v('Bien', 60); $ville = v('Commune'); $delai = v('Délai', 60);
 $nom = v('Nom'); $tel = v('Téléphone', 40); $email = v('Email'); $msg = v('Message', 4000); $src = v('Source', 120);
 $gclid = v('gclid', 200); $utm = v('utm', 300);
+// Page architectes et professionnels : société et activité ajoutées en tête du message
+$soc = v('Société'); $metier = v('Métier', 80);
+if ($soc !== '' || $metier !== '') $msg = trim("Activité : $metier\nSociété  : $soc\n\n" . $msg);
 
 if ($nom === '' || strlen(preg_replace('/\D/', '', $tel)) < 10) back('formulaire');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $email = '';
