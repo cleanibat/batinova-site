@@ -249,49 +249,25 @@ def faq_section(eb, h2, items, cta='#devis'):
 <p>Une autre question ? Appelez-nous ou écrivez-nous sur WhatsApp.</p><div class="btns"><a class="btn btn-dark" href="{cta}">Demander un devis {I['arrow']}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{PHONE}</a></div></div>
 {faq(items)}</div></section>"""
 
-# Carte schématique de la Maurienne (projection simple lon/lat)
-PLACES = {
- 'Saint-Jean-de-Maurienne': (45.276, 6.345, 'big'), 'La Chambre': (45.359, 6.300, ''), 'Saint-François-Longchamp': (45.405, 6.360, 's'),
- 'La Toussuire': (45.256, 6.290, 's'), 'Le Corbier': (45.236, 6.255, 's'), 'Saint-Sorlin-d’Arves': (45.221, 6.230, 's'),
- 'Albiez-Montrond': (45.220, 6.350, 's'), 'Les Karellis': (45.226, 6.410, 's'), 'Saint-Michel-de-Maurienne': (45.220, 6.470, ''),
- 'Valloire': (45.166, 6.429, 's'), 'Valmeinier': (45.183, 6.484, 's'), 'Modane': (45.200, 6.670, ''), 'Aussois': (45.229, 6.742, 's'),
- 'Val-Cenis': (45.286, 6.880, 's'),
-}
-ARC = [(45.55, 6.17), (45.53, 6.30), (45.45, 6.31), (45.36, 6.30), (45.30, 6.33), (45.276, 6.345), (45.25, 6.40), (45.22, 6.47), (45.21, 6.54), (45.20, 6.62), (45.20, 6.67), (45.22, 6.72), (45.255, 6.79), (45.277, 6.84), (45.286, 6.88), (45.31, 6.95)]
-def maurienne_map():
-    W, H = 560, 380
-    lon0, lon1, lat0, lat1 = 6.13, 6.98, 45.13, 45.58
-    kx = W / (lon1 - lon0); ky = H / (lat1 - lat0)
-    X = lambda lo: (lo - lon0) * kx
-    Y = lambda la: (lat1 - la) * ky
-    path = 'M' + ' L'.join(f'{X(lo):.0f},{Y(la):.0f}' for la, lo in ARC)
-    peaks = ''.join(f'<path d="M{x},{y} l14,-22 l14,22z" fill="#262420"/>' for x, y in [(60, 300), (120, 330), (250, 340), (330, 330), (420, 350), (470, 120), (390, 90), (210, 120), (90, 150), (510, 250)])
-    dots = labels = ''
-    ANCH = {'Le Corbier': 'end', 'Saint-Sorlin-d’Arves': 'end', 'La Toussuire': 'end', 'La Chambre': 'end', 'Saint-François-Longchamp': 'start'}
-    DY = {'Saint-Sorlin-d’Arves': 14, 'Le Corbier': 4, 'La Toussuire': -6, 'Valloire': 14, 'Valmeinier': 14, 'Les Karellis': -8, 'Albiez-Montrond': 14, 'Aussois': -8, 'Val-Cenis': -9}
-    for name, (la, lo, kind) in PLACES.items():
-        x, y = X(lo), Y(la)
-        r = 7 if kind == 'big' else (4.5 if kind == 's' else 5.5)
-        fill = '#d9b46c' if kind != 's' else '#b8955a'
-        dots += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{fill}" stroke="#141312" stroke-width="2"/>'
-        anchor = ANCH.get(name, 'start'); dx = -9 if anchor == 'end' else 9
-        fs = 13 if kind == 'big' else 11
-        fw = 700 if kind != 's' else 500
-        col = '#fff' if kind != 's' else '#cfc6b7'
-        labels += f'<text x="{x + dx:.0f}" y="{y + DY.get(name, 4):.0f}" text-anchor="{anchor}" font-size="{fs}" font-weight="{fw}" fill="{col}" font-family="Inter,sans-serif">{E(name)}</text>'
-    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Carte de la vallée de la Maurienne et de ses stations">{peaks}'
-            f'<path d="{path}" fill="none" stroke="#5f7d8c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'
-            f'<text x="{X(6.2):.0f}" y="{Y(45.49):.0f}" font-size="11" font-style="italic" fill="#7f9aa8" font-family="Inter,sans-serif">L’Arc</text>'
-            f'{dots}{labels}<text x="{W - 12}" y="{H - 12}" text-anchor="end" font-size="10" fill="#6f685f" font-family="Inter,sans-serif">Savoie (73)</text></svg>')
+def ligne():
+    rows = ''
+    for k, (ville, stations) in enumerate(LIGNE):
+        st = ''.join(f'<li>{E(x)}</li>' for x in stations)
+        hub = ' hub' if ville == 'Saint-Jean-de-Maurienne' else ''
+        rows += (f'<li class="stop{hub}"><span class="dot" aria-hidden="true"></span><div><b>{E(ville)}</b>'
+                 + (f'<ul class="stations" aria-label="Stations">{st}</ul>' if st else '<small>Station de Haute-Maurienne</small>') + '</div></li>')
+    return (f'<div class="ligne"><p class="ligne-end">{I["arrow"]}Vers Chambéry · Albertville</p>'
+            f'<ol class="stops">{rows}</ol><p class="ligne-end end">Vers l’Italie · col du Mont-Cenis</p>'
+            f'<p class="ligne-leg"><span><i class="lg-v"></i>Vallée</span><span><i class="lg-s"></i>Stations desservies</span></p></div>')
 
 def zone_section(cta_href=None):
-    towns = ''.join(f'<li>{E(t)}</li>' for t in ZONE_STATIONS + ZONE_VALLEE[:4])
     cta = cta_href or u('contact/')
     return f"""<section class="sec sec-cream"><div class="wrap zone">
-<div class="rv">{eyebrow('Zone d’intervention')}<h2>En station comme <em>en vallée</em></h2>
-<p>De Saint-Jean-de-Maurienne aux stations, nous intervenons dans toute la vallée, pour les résidences principales comme secondaires.</p>
-<ul class="towns">{towns}</ul><a class="btn btn-dark" href="{cta}">Vérifier pour ma commune {I['arrow']}</a></div>
-<div class="zone-map rv">{maurienne_map()}</div></div></section>"""
+<div class="rv">{eyebrow('Zone d’intervention')}<h2>Toute la Maurienne, <em>en station comme en vallée</em></h2>
+<p>De La Chambre à Val-Cenis, nous intervenons dans les villes de la vallée et dans les stations qu’elles desservent, pour les résidences principales comme secondaires.</p>
+<p>Votre commune n’apparaît pas ? Elle est très probablement couverte : demandez-nous.</p>
+<a class="btn btn-dark" href="{cta}">Vérifier pour ma commune {I['arrow']}</a></div>
+<div class="zone-map rv">{ligne()}</div></div></section>"""
 
 def cta_band(lp=False):
     devis = '#devis' if lp else u('contact/')

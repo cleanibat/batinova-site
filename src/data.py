@@ -34,6 +34,15 @@ ZONE_VALLEE = ['Saint-Jean-de-Maurienne', 'Saint-Michel-de-Maurienne', 'Modane',
 ZONE_ALL = ['Saint-Jean-de-Maurienne', 'La Toussuire', 'Le Corbier', 'Saint-Sorlin-d’Arves', 'Saint-Michel-de-Maurienne',
             'Valloire', 'Valmeinier', 'Modane', 'Albiez-Montrond', 'Les Karellis', 'Aussois', 'Val-Cenis', 'La Chambre']
 
+# Plan de la vallée (de l'aval vers l'amont) : ville de la vallée -> stations desservies depuis cette ville
+LIGNE = [
+    ('La Chambre', ['Saint-François-Longchamp']),
+    ('Saint-Jean-de-Maurienne', ['La Toussuire', 'Le Corbier', 'Saint-Sorlin-d’Arves', 'Saint-Jean-d’Arves', 'Les Bottières', 'Albiez-Montrond', 'Les Karellis']),
+    ('Saint-Michel-de-Maurienne', ['Valloire', 'Valmeinier']),
+    ('Modane', ['Aussois']),
+    ('Val-Cenis', []),
+]
+
 # ------------------------------------------------------------------ services
 # slug = adresse de la page SEO (adresses du WordPress conservées quand elles existent)
 # lp = adresse de la landing page Google Ads (sans menu, noindex)
