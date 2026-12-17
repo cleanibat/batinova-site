@@ -103,8 +103,9 @@ def head(title, desc, path, image='og-batinova.jpg', schema=None, index=True, pr
 <link rel="icon" href="{u('favicon.ico')}" sizes="48x48">
 <link rel="icon" href="{u('assets/img/icon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{u('assets/img/icon-180.png')}">
-<link rel="preload" href="{u('assets/fonts/montserrat.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{u('assets/fonts/intertight.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u('assets/fonts/inter.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{u('assets/fonts/instrument-italic.woff2')}" as="font" type="font/woff2" crossorigin>
 {pre}<link rel="stylesheet" href="{u('assets/css/site.css')}?v={VER}">
 <script src="{u('assets/js/site.js')}?v={VER}" defer></script>
 {gtm}
@@ -143,15 +144,17 @@ def header(current='', lp=False):
     tel = f'<a class="hdr-tel" href="tel:{PHONE_INTL}" aria-label="Appeler le {PHONE}">{I["phone"]}<span>{PHONE}</span></a>'
     if lp:
         return f"""<body class="lp"><a class="skip" href="#devis">Aller au formulaire</a>
-<header class="hdr"><div class="wrap">{brand_html()}<div class="hdr-cta">{tel}<a class="btn btn-gold" href="#devis">Devis gratuit</a></div></div></header>
+<header class="hdr"><div class="hdr-in">{brand_html()}<div class="hdr-cta">{tel}<a class="btn btn-gold btn-sm" href="#devis">Devis gratuit</a></div></div></header>
 <main>"""
     cur = ' aria-current="page"'
     nav = ''.join(f'<a href="{u(p)}"{cur if p == current else ""}>{n}</a>' for n, p in NAV)
+    mnav = ''.join(f'<a href="{u(p)}"><span>0{k + 1}</span>{n}</a>' for k, (n, p) in enumerate(NAV))
     return f"""<body><a class="skip" href="#contenu">Aller au contenu</a>
-<header class="hdr"><div class="wrap">{brand_html()}<nav class="nav" aria-label="Menu principal">{nav}</nav>
-<div class="hdr-cta">{tel}<a class="btn btn-gold" href="{u('contact/')}">Devis gratuit</a></div>
-<button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">{I['menu']}</button></div>
-<nav class="mnav" id="mnav" aria-label="Menu mobile"><a href="{u()}">Accueil</a>{nav}<a href="{u('contact/')}">Contact</a><a class="btn btn-gold btn-block" href="{u('contact/')}">Demander un devis gratuit</a></nav></header>
+<header class="hdr"><div class="hdr-in">{brand_html()}<nav class="nav" aria-label="Menu principal">{nav}</nav>
+<div class="hdr-cta">{tel}<a class="btn btn-gold btn-sm" href="{u('contact/')}">Devis gratuit</a></div>
+<button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div></header>
+<nav class="mnav" id="mnav" aria-label="Menu mobile">{mnav}<a class="btn btn-gold btn-block" href="{u('contact/')}">Demander un devis gratuit {I['arrow']}</a>
+<p class="mnav-tel"><a href="tel:{PHONE_INTL}">{PHONE}</a> · <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></p></nav>
 <main id="contenu">"""
 
 def mbar(lp=False):
@@ -164,21 +167,24 @@ def footer(lp=False):
     year = datetime.date.today().year
     if lp:
         return f"""</main>
-<footer class="ftr"><div class="wrap"><div class="ftr-bottom" style="border:0;margin:0;padding:0">
+<footer class="ftr ftr-lp"><div class="wrap"><div class="ftr-bottom">
 <span>© {year} {BRAND} · {TAGLINE}</span>
 <span><a href="{u()}">Site BATINOVA</a> · <a href="{u('mentions-legales/')}">Mentions légales</a> · <a href="{u('confidentialite/')}">Confidentialité</a></span></div></div></footer>
 {mbar(True)}
 </body></html>"""
     svc = ''.join(f'<li><a href="{u(s["slug"])}">{E(s["name"])}</a></li>' for s in SERVICES)
-    towns = ''.join(f'<li>{E(t)}</li>' for t in ZONE_ALL[:7])
+    towns = ''.join(f'<li>{E(t)}</li>' for t in ZONE_ALL[:6])
     return f"""</main>
-<footer class="ftr"><div class="wrap"><div class="ftr-grid">
-<div>{brand_html()}<p>Rénovation clé en main, menuiserie et agencement sur mesure, en station comme en vallée.</p>
-<ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-<div><h4>Nos services</h4><ul>{svc}</ul></div>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-top"><h2>Un projet en Maurienne ? <em>Parlons-en.</em></h2><div class="btns"><a class="btn btn-gold" href="{u('contact/')}">Demander un devis {I['arrow']}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{PHONE}</a></div></div>
+<div class="ftr-grid">
+<div>{brand_html()}<p>Rénovation clé en main, menuiserie et agencement sur mesure, en station comme en vallée.</p></div>
+<div><h4>Services</h4><ul>{svc}</ul></div>
 <div><h4>Maurienne</h4><ul>{towns}</ul></div>
-<div><h4>BATINOVA</h4><ul><li><a href="{u('nos-realisations/')}">Nos réalisations</a></li><li><a href="{u('contact/')}">Demande de devis</a></li><li><a href="{u('mentions-legales/')}">Mentions légales</a></li><li><a href="{u('confidentialite/')}">Confidentialité</a></li></ul></div>
-</div><div class="ftr-bottom"><span>© {year} {BRAND} · {TAGLINE}</span><span>Devis gratuit et sans engagement</span></div></div></footer>
+<div><h4>Contact</h4><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{u('nos-realisations/')}">Réalisations</a></li></ul></div>
+</div>
+<p class="wordmark" aria-hidden="true">BATINOVA</p>
+<div class="ftr-bottom"><span>© {year} {BRAND} · Entreprise générale du bâtiment</span><span><a href="{u('mentions-legales/')}">Mentions légales</a> · <a href="{u('confidentialite/')}">Confidentialité</a></span></div></div></footer>
 {mbar()}
 </body></html>"""
 
@@ -196,29 +202,32 @@ def reas_list(items=REASSURANCE):
     return '<ul class="reas">' + ''.join(f'<li>{I["check"]}{E(r)}</li>' for r in items) + '</ul>'
 
 def band():
-    items = [('doc', 'Devis gratuit et détaillé'), ('user', 'Un interlocuteur unique'), ('camera', 'Suivi en photos à distance'), ('mount', 'Station et vallée')]
-    return '<div class="band"><div class="wrap"><ul>' + ''.join(f'<li>{I[i]}{E(t)}</li>' for i, t in items) + '</ul></div></div>'
+    words = [s['name'] for s in SERVICES] + ['La Toussuire', 'Le Corbier', 'Saint-Sorlin-d’Arves', 'Valloire', 'Saint-Jean-de-Maurienne', 'Modane']
+    row = ''.join(f'<span>{E(w)}</span><b aria-hidden="true">✦</b>' for w in words)
+    return f'<div class="marquee" aria-hidden="true"><div class="marquee-track">{row}{row}</div></div>'
 
-def intro(eb, h2, p='', center=True):
-    return f'<div class="intro{" center" if center else ""} rv">{eyebrow(eb)}<h2>{h2}</h2>{f"<p>{p}</p>" if p else ""}</div>'
+def intro(eb, h2, p='', center=False):
+    return (f'<div class="sec-head{" center" if center else ""} rv"><div>{eyebrow(eb)}<h2>{h2}</h2></div>'
+            + (f'<p>{p}</p>' if p else '') + '</div>')
 
 def service_cards(exclude=None):
-    out = ''
+    out = ''; n = 0
     for s in SERVICES:
         if s['k'] == exclude: continue
-        out += (f'<a class="card rv" href="{u(s["slug"])}"><div class="card-img">{img(s["photo"], s["alt"], "(max-width:640px) 100vw, 33vw")}</div>'
-                f'<div class="card-body"><h3>{E(s["name"])}</h3><p>{E(s["card"])}</p><span class="more">Découvrir {I["arrow"]}</span></div></a>')
-    return f'<div class="cards">{out}</div>'
+        n += 1
+        out += (f'<a class="card rv" href="{u(s["slug"])}"><div class="card-img">{img(s["photo"], s["alt"], "(max-width:640px) 100vw, 50vw")}</div>'
+                f'<div class="card-ov"><span class="card-n">0{n}</span><h3>{E(s["name"])}</h3><p>{E(s["card"])}</p></div><span class="card-arr">{I["arrow"]}</span></a>')
+    return f'<div class="cards{" cards-4" if exclude else ""}">{out}</div>'
 
-def tiles(items, icons, cls=''):
-    return f'<div class="tiles {cls}">' + ''.join(
-        f'<div class="tile rv"><div class="ico">{I[icons[k % len(icons)]]}</div><h3>{E(t)}</h3><p>{E(p)}</p></div>' for k, (t, p) in enumerate(items)) + '</div>'
+def tiles(items, icons=None, cls=''):
+    return f'<div class="feats {cls}">' + ''.join(
+        f'<div class="feat rv"><span class="feat-n">0{k + 1}</span><h3>{E(t)}</h3><p>{E(p)}</p></div>' for k, (t, p) in enumerate(items)) + '</div>'
 
 def atouts_tiles():
-    return '<div class="tiles">' + ''.join(f'<div class="tile rv"><div class="ico">{I[i]}</div><h3>{E(t)}</h3><p>{E(p)}</p></div>' for i, t, p in ATOUTS) + '</div>'
+    return tiles([(t, p) for _, t, p in ATOUTS])
 
 def steps():
-    return '<div class="steps">' + ''.join(f'<div class="step rv"><h3>{E(t)}</h3><p>{E(p)}</p></div>' for t, p in ETAPES) + '</div>'
+    return '<div class="steps">' + ''.join(f'<div class="step rv"><span class="step-n">0{k + 1}</span><h3>{E(t)}</h3><p>{E(p)}</p></div>' for k, (t, p) in enumerate(ETAPES)) + '</div>'
 
 LAYOUT = ['w2 h2', 'h2', '', '', 'w2', '', '']
 def gallery(names=None, layout=None):
@@ -227,11 +236,16 @@ def gallery(names=None, layout=None):
     lay = layout or LAYOUT
     out = ''
     for k, (n, t, d) in enumerate(items):
-        out += f'<figure class="{lay[k % len(lay)]} rv">{img(n, t, "(max-width:640px) 100vw, 50vw")}<figcaption>{E(t)}<span>{E(d)}</span></figcaption></figure>'
+        out += f'<figure class="{lay[k % len(lay)]} rv">{img(n, t, "(max-width:640px) 85vw, 50vw")}<figcaption>{E(t)}<span>{E(d)}</span></figcaption></figure>'
     return f'<div class="gallery">{out}</div>'
 
 def faq(items):
-    return '<div class="faq">' + ''.join(f'<details class="rv"><summary>{E(q)}{I["chev"]}</summary><p>{E(a)}</p></details>' for q, a in items) + '</div>'
+    return '<div class="faq">' + ''.join(f'<details class="rv"><summary>{E(q)}<i aria-hidden="true"></i></summary><p>{E(a)}</p></details>' for q, a in items) + '</div>'
+
+def faq_section(eb, h2, items, cta='#devis'):
+    return f"""<section class="sec"><div class="wrap faq-grid"><div class="faq-side rv">{eyebrow(eb)}<h2>{h2}</h2>
+<p>Une autre question ? Appelez-nous ou écrivez-nous sur WhatsApp.</p><div class="btns"><a class="btn btn-dark" href="{cta}">Demander un devis {I['arrow']}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{PHONE}</a></div></div>
+{faq(items)}</div></section>"""
 
 # Carte schématique de la Maurienne (projection simple lon/lat)
 PLACES = {
@@ -249,39 +263,39 @@ def maurienne_map():
     X = lambda lo: (lo - lon0) * kx
     Y = lambda la: (lat1 - la) * ky
     path = 'M' + ' L'.join(f'{X(lo):.0f},{Y(la):.0f}' for la, lo in ARC)
-    peaks = ''.join(f'<path d="M{x},{y} l14,-22 l14,22z" fill="#2e2a25"/>' for x, y in [(60, 300), (120, 330), (250, 340), (330, 330), (420, 350), (470, 120), (390, 90), (210, 120), (90, 150), (510, 250)])
+    peaks = ''.join(f'<path d="M{x},{y} l14,-22 l14,22z" fill="#262420"/>' for x, y in [(60, 300), (120, 330), (250, 340), (330, 330), (420, 350), (470, 120), (390, 90), (210, 120), (90, 150), (510, 250)])
     dots = labels = ''
     ANCH = {'Le Corbier': 'end', 'Saint-Sorlin-d’Arves': 'end', 'La Toussuire': 'end', 'La Chambre': 'end', 'Saint-François-Longchamp': 'start'}
     DY = {'Saint-Sorlin-d’Arves': 14, 'Le Corbier': 4, 'La Toussuire': -6, 'Valloire': 14, 'Valmeinier': 14, 'Les Karellis': -8, 'Albiez-Montrond': 14, 'Aussois': -8, 'Val-Cenis': -9}
     for name, (la, lo, kind) in PLACES.items():
         x, y = X(lo), Y(la)
         r = 7 if kind == 'big' else (4.5 if kind == 's' else 5.5)
-        fill = '#e2b44a' if kind != 's' else '#c99a2e'
-        dots += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{fill}" stroke="#171614" stroke-width="2"/>'
+        fill = '#d9b46c' if kind != 's' else '#b8955a'
+        dots += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{fill}" stroke="#141312" stroke-width="2"/>'
         anchor = ANCH.get(name, 'start'); dx = -9 if anchor == 'end' else 9
         fs = 13 if kind == 'big' else 11
         fw = 700 if kind != 's' else 500
         col = '#fff' if kind != 's' else '#cfc6b7'
         labels += f'<text x="{x + dx:.0f}" y="{y + DY.get(name, 4):.0f}" text-anchor="{anchor}" font-size="{fs}" font-weight="{fw}" fill="{col}" font-family="Inter,sans-serif">{E(name)}</text>'
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Carte de la vallée de la Maurienne et de ses stations">{peaks}'
-            f'<path d="{path}" fill="none" stroke="#4d6a7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'
+            f'<path d="{path}" fill="none" stroke="#5f7d8c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'
             f'<text x="{X(6.2):.0f}" y="{Y(45.49):.0f}" font-size="11" font-style="italic" fill="#7f9aa8" font-family="Inter,sans-serif">L’Arc</text>'
             f'{dots}{labels}<text x="{W - 12}" y="{H - 12}" text-anchor="end" font-size="10" fill="#6f685f" font-family="Inter,sans-serif">Savoie (73)</text></svg>')
 
 def zone_section(cta_href=None):
-    towns = ''.join(f'<li>{I["pin"]}{E(t)}</li>' for t in ZONE_STATIONS + ZONE_VALLEE[:4])
+    towns = ''.join(f'<li>{E(t)}</li>' for t in ZONE_STATIONS + ZONE_VALLEE[:4])
     cta = cta_href or u('contact/')
     return f"""<section class="sec sec-cream"><div class="wrap zone">
 <div class="rv">{eyebrow('Zone d’intervention')}<h2>En station comme <em>en vallée</em></h2>
-<p>De Saint-Jean-de-Maurienne aux stations, nous intervenons dans toute la vallée de la Maurienne, pour les résidences principales comme pour les résidences secondaires.</p>
+<p>De Saint-Jean-de-Maurienne aux stations, nous intervenons dans toute la vallée, pour les résidences principales comme secondaires.</p>
 <ul class="towns">{towns}</ul><a class="btn btn-dark" href="{cta}">Vérifier pour ma commune {I['arrow']}</a></div>
 <div class="zone-map rv">{maurienne_map()}</div></div></section>"""
 
 def cta_band(lp=False):
     devis = '#devis' if lp else u('contact/')
-    return f"""<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta-band rv">
-<div><h2>Un projet en Maurienne ?</h2><p>Décrivez-le en une minute, ou appelez-nous directement.</p></div>
-<div class="btns"><a class="btn btn-gold" href="{devis}">Demander mon devis gratuit</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div></div></div></section>"""
+    return f"""<section class="sec sec-tight"><div class="wrap"><div class="cta-band rv"><div class="cta-bg">{img('habillage-fenetre', '', '100vw')}</div>
+<div class="cta-in">{eyebrow('Devis gratuit')}<h2>Un projet en Maurienne ? <em>Parlons-en.</em></h2><p>Décrivez-le en une minute, ou appelez-nous directement.</p>
+<div class="btns"><a class="btn btn-gold" href="{devis}">Demander mon devis {I['arrow']}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{PHONE}</a></div></div></div></div></section>"""
 
 # ------------------------------------------------------------------ formulaire
 def form_card(source, preset=None, title='Votre devis gratuit', sub='Réponse par téléphone ou e-mail. Gratuit et sans engagement.'):
@@ -333,23 +347,25 @@ def quote_section(source, preset=None, h2='Parlons de votre <em>projet</em>'):
 <div class="contact-lines"><a href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{I['wa']}WhatsApp</a><a href="mailto:{EMAIL}">{I['mail']}{EMAIL}</a></div>
 </div><div class="rv">{form_card(source, preset)}</div></div></section>"""
 
-def hero(h1, lead, photo, alt, crumbs=None, small=False, ctas=True):
+def hero(h1, lead, photo, alt, crumbs=None, small=False, ctas=True, xl=False):
     cr = ''
     if crumbs:
-        cr = '<nav class="crumbs" aria-label="Fil d’Ariane"><a href="' + u() + '">Accueil</a> / ' + ' / '.join(
+        cr = '<nav class="crumbs" aria-label="Fil d’Ariane"><a href="' + u() + '">Accueil</a><b>/</b>' + '<b>/</b>'.join(
             (f'<a href="{u(p)}">{E(n)}</a>' if k < len(crumbs) - 1 else f'<span aria-current="page">{E(n)}</span>') for k, (n, p) in enumerate(crumbs)) + '</nav>'
     c = ''
     if ctas:
-        c = f'<div class="hero-ctas"><a class="btn btn-gold" href="#devis">Demander un devis gratuit {I["arrow"]}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{I["phone"]}{PHONE}</a></div>{reas_list()}'
-    return f"""<section class="hero{' hero-sm' if small else ''}"><div class="hero-bg">{img(photo, alt, '100vw', eager=True)}</div><div class="wrap">
-{cr}{eyebrow(TAGLINE)}<h1>{h1}</h1><p class="lead">{lead}</p>{c}</div></section>"""
+        c = f'<div class="hero-ctas"><a class="btn btn-gold" href="#devis">Demander un devis gratuit {I["arrow"]}</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{I["phone"]}{PHONE}</a></div>'
+    foot = f'<div class="hero-foot">{reas_list()}<span class="scroll-cue" aria-hidden="true">Défiler</span></div>' if ctas else ''
+    cls = ' hero-sm' if small else (' hero-xl' if xl else '')
+    return f"""<section class="hero{cls}"><div class="hero-bg">{img(photo, alt, '100vw', eager=True)}</div><div class="wrap hero-wrap">
+<div class="hero-main">{cr}{eyebrow(TAGLINE)}<h1>{h1}</h1><p class="lead">{lead}</p>{c}</div>{foot}</div></section>"""
 
 # ================================================================== PAGES
 def build_home():
     s = SERVICES
     body = hero('Donnez vie à vos projets, <em>nous réalisons le reste</em>',
                 'Rénovation clé en main, menuiserie et agencement sur mesure en Maurienne. BATINOVA transforme votre appartement, votre chalet ou votre maison, en station comme en vallée.',
-                'habillage-decor-alpin', 'Chambre de chalet habillée de bois avec décor de montagne')
+                'habillage-decor-alpin', 'Chambre de chalet habillée de bois avec décor de montagne', xl=True)
     body += band()
     body += f"""<section class="sec"><div class="wrap">{intro('Nos savoir-faire', 'Cinq métiers, <em>un seul interlocuteur</em>', 'De la rénovation complète à la pose d’une porte, nous coordonnons votre projet du premier croquis aux finitions.')}
 {service_cards()}</div></section>"""
@@ -357,13 +373,13 @@ def build_home():
 <div class="split-img tall rv">{img('porte-bois', 'Porte intérieure en bois à lames horizontales', '(max-width:960px) 100vw, 50vw')}</div>
 <div class="rv">{eyebrow('Pourquoi BATINOVA')}<h2>À vos côtés, <em>même à distance</em></h2>
 <p>Particuliers, propriétaires de résidences secondaires, investisseurs ou professionnels : un interlocuteur principal coordonne les interventions et suit avec vous les choix de matériaux et de finitions.</p>
-<ul class="checks">{''.join(f'<li>{I["check"]}<span><b>{E(t)}</b> · {E(p)}</span></li>' for _, t, p in ATOUTS)}</ul>
+<ol class="numlist">{''.join(f'<li><span>0{k + 1}</span><div><b>{E(t)}</b><p>{E(p)}</p></div></li>' for k, (_, t, p) in enumerate(ATOUTS))}</ol>
 <a class="btn btn-dark" href="#devis">Parler de mon projet {I['arrow']}</a></div></div></section>"""
     body += f"""<section class="sec"><div class="wrap">{intro('Au fil des chantiers', 'Nos <em>réalisations</em>', 'Habillages bois, verrières, portes et mobilier sur mesure réalisés en Maurienne.')}
-{gallery()}<p class="center" style="margin-top:34px"><a class="btn btn-ghost" href="{u('nos-realisations/')}">Voir toutes les réalisations {I['arrow']}</a></p></div></section>"""
+{gallery()}<p class="more-row"><a class="btn btn-ghost" href="{u('nos-realisations/')}">Voir toutes les réalisations {I['arrow']}</a></p></div></section>"""
     body += f"""<section class="sec sec-dark"><div class="wrap">{intro('Méthode', 'Du premier échange <em>aux finitions</em>')}{steps()}</div></section>"""
     body += zone_section('#devis')
-    body += f"""<section class="sec"><div class="wrap">{intro('Questions fréquentes', 'Vos questions, <em>nos réponses</em>')}{faq(FAQ_GENERALE)}</div></section>"""
+    body += faq_section('Questions fréquentes', 'Vos questions, <em>nos réponses</em>', FAQ_GENERALE)
     body += quote_section('Accueil')
     schema = [org_schema(), faq_schema(FAQ_GENERALE)]
     write('', head('Rénovation et menuiserie en Maurienne | BATINOVA',
@@ -389,13 +405,13 @@ def build_service(s):
     body += f"""<section class="sec sec-cream"><div class="wrap split">
 <div class="rv">{eyebrow('Pour qui, pour quoi')}<h2>Un projet pensé <em>pour votre bien</em></h2>
 <p>{E(s['lead'])}</p>
-<ul class="checks">{''.join(f'<li>{I["check"]}<span><b>{E(t)}</b> · {E(p)}</span></li>' for _, t, p in ATOUTS[:3])}</ul>
+<ol class="numlist">{''.join(f'<li><span>0{k + 1}</span><div><b>{E(t)}</b><p>{E(p)}</p></div></li>' for k, (_, t, p) in enumerate(ATOUTS[:3]))}</ol>
 <ul class="tags">{''.join(f'<li>{E(t)}</li>' for t in s['for'])}</ul></div>
 <div class="split-img rv">{img(s['photo'], s['alt'], '(max-width:960px) 100vw, 50vw')}</div></div></section>"""
     body += f"""<section class="sec"><div class="wrap">{intro('Réalisations', 'Quelques <em>chantiers</em>')}{gallery(GAL_BY[k], GAL4)}</div></section>"""
     body += f"""<section class="sec sec-dark"><div class="wrap">{intro('Méthode', 'Comment se déroule <em>votre projet</em>')}{steps()}</div></section>"""
     body += zone_section('#devis')
-    body += f"""<section class="sec"><div class="wrap">{intro('Questions fréquentes', E(s['name']) + ' : <em>vos questions</em>')}{faq(faqs)}</div></section>"""
+    body += faq_section('Questions fréquentes', 'Vos questions, <em>nos réponses</em>', faqs)
     body += quote_section(s['name'], k)
     body += f"""<section class="sec sec-cream"><div class="wrap">{intro('Nos autres services', 'Tout votre projet, <em>au même endroit</em>')}{service_cards(exclude=k)}</div></section>"""
     schema = [org_schema(), faq_schema(faqs), crumb_schema([('Accueil', ''), (s['name'], s['slug'])]),
@@ -406,8 +422,8 @@ def build_service(s):
 def build_lp(s):
     k = s['k']
     faqs = s['faq'] + [FAQ_GENERALE[0], FAQ_GENERALE[2]]
-    body = f"""<section class="hero hero-lp"><div class="hero-bg">{img(s['photo'], s['alt'], '100vw', eager=True)}</div><div class="wrap">
-<div>{eyebrow('BATINOVA · Maurienne')}<h1>{s['lp_h1']}</h1><p class="lead">{E(s['lp_lead'])}</p>{reas_list()}
+    body = f"""<section class="hero hero-lp"><div class="hero-bg">{img(s['photo'], s['alt'], '100vw', eager=True)}</div><div class="wrap hero-wrap">
+<div class="hero-main">{eyebrow('BATINOVA · Maurienne')}<h1>{s['lp_h1']}</h1><p class="lead">{E(s['lp_lead'])}</p>{reas_list()}
 <p class="hero-call">Vous préférez appeler ?<a href="tel:{PHONE_INTL}">{PHONE}</a></p></div>
 <div id="devis">{form_card('LP ' + s['name'], k, title='Devis gratuit en 1 minute')}</div></div></section>"""
     body += band()
@@ -416,7 +432,7 @@ def build_lp(s):
     body += f"""<section class="sec sec-dark"><div class="wrap">{intro('Pourquoi BATINOVA', 'Un interlocuteur, <em>du devis aux finitions</em>')}{atouts_tiles()}</div></section>"""
     body += f"""<section class="sec"><div class="wrap">{intro('Méthode', 'Trois étapes, <em>c’est tout</em>')}{steps()}</div></section>"""
     body += zone_section('#devis')
-    body += f"""<section class="sec"><div class="wrap">{intro('Questions fréquentes', 'Avant de <em>vous lancer</em>')}{faq(faqs)}</div></section>"""
+    body += faq_section('Questions fréquentes', 'Avant de <em>vous lancer</em>', faqs)
     body += cta_band(lp=True)
     title = s['title'].replace(' | BATINOVA', '').replace('Fenêtres et menuiserie extérieure', 'Remplacement de fenêtres')
     write(s['lp'], head(f'Devis {title[0].lower() + title[1:]} | BATINOVA', s['desc'], s['lp'], schema=[faq_schema(faqs)], index=False, preload=s['photo'])
@@ -442,7 +458,7 @@ def build_contact():
           schema=[org_schema()], preload='verriere') + header('contact/') + body + footer())
 
 def simple_page(path, title, desc, h1, content, index=True):
-    body = f"""<section class="hero hero-sm"><div class="wrap"><nav class="crumbs"><a href="{u()}">Accueil</a> / <span>{E(h1)}</span></nav><h1>{E(h1)}</h1></div></section>
+    body = f"""<section class="hero hero-sm hero-plain"><div class="wrap hero-wrap"><div class="hero-main"><nav class="crumbs"><a href="{u()}">Accueil</a><b>/</b><span>{E(h1)}</span></nav><h1>{E(h1)}</h1></div></div></section>
 <section class="sec"><div class="wrap prose">{content}</div></section>"""
     write(path, head(title, desc, path, index=index) + header() + body + footer(), sitemap=index)
 

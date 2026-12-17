@@ -10,6 +10,11 @@
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  d.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { d.body.classList.remove('menu-open'); }); });
+  // En-tête : plus opaque après le haut de page
+  var onScroll = function () { d.body.classList.toggle('scrolled', window.scrollY > 40); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
   // Apparition au défilement
   var els = d.querySelectorAll('.rv');
   if ('IntersectionObserver' in window) {
